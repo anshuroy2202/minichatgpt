@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  minigpt-ai:
+    build: .
+    container_name: minigpt-ai
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=False
+      - HOST=0.0.0.0
+      - PORT=8000
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    volumes:
+      - ./uploads:/app/uploads
+      - ./generated:/app/generated
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Optional: PostgreSQL for production data storage
+  postgres:
+    image: postgres:15-alpine
+    container_name: minigpt-db
+    environment:
+      - POSTGRES_USER=minigpt
+      - POSTGRES_PASSWORD=minigpt_secure_password
+      - POSTGRES_DB=minigpt_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

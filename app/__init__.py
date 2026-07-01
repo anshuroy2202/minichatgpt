@@ -1,0 +1,3 @@
+"""
+MiniGPT AI Application Package
+"""

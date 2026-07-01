@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniGPT AI - Your Personal Generative AI Workspace</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    
+    <!-- Prism.js for Code Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner">
+            <div class="spinner-ring"></div>
+            <p>MiniGPT AI Loading...</p>
+        </div>
+    </div>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen active">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <div class="logo-glow"></div>
+                <i class="fas fa-brain"></i>
+            </div>
+            <h1>MiniGPT AI</h1>
+            <p>Your Personal Generative AI Workspace</p>
+            <div class="splash-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>MiniGPT</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Workspace</div>
+                    <ul class="nav-menu">
+                        <li><a href="#" data-view="chat" class="nav-link active">
+                            <i class="fas fa-comments"></i>
+                            <span>AI Chat</span>
+                        </a></li>
+                        <li><a href="#" data-view="image-gen" class="nav-link">
+                            <i class="fas fa-image"></i>
+                            <span>Image Generator</span>
+                        </a></li>
+                        <li><a href="#" data-view="image-analyzer" class="nav-link">
+                            <i class="fas fa-search"></i>
+                            <span>Image Analyzer</span>
+                        </a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Content Creation</div>
+                    <ul class="nav-menu">
+                        <li><a href="#" data-view="notes" class="nav-link">
+                            <i class="fas fa-sticky-note"></i>
+                            <span>Notes Generator</span>
+                        </a></li>
+                        <li><a href="#" data-view="story" class="nav-link">
+                            <i class="fas fa-book"></i>
+                            <span>Story Generator</span>
+                        </a></li>
+                        <li><a href="#" data-view="code" class="nav-link">
+                            <i class="fas fa-code"></i>
+                            <span>Code Assistant</span>
+                        </a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Text Tools</div>
+                    <ul class="nav-menu">
+                        <li><a href="#" data-view="summarizer" class="nav-link">
+                            <i class="fas fa-compress"></i>
+                            <span>Summarizer</span>
+                        </a></li>
+                        <li><a href="#" data-view="translator" class="nav-link">
+                            <i class="fas fa-language"></i>
+                            <span>Translator</span>
+                        </a></li>
+                        <li><a href="#" data-view="grammar" class="nav-link">
+                            <i class="fas fa-spell-check"></i>
+                            <span>Grammar Checker</span>
+                        </a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Media Tools</div>
+                    <ul class="nav-menu">
+                        <li><a href="#" data-view="speech-to-text" class="nav-link">
+                            <i class="fas fa-microphone"></i>
+                            <span>Speech to Text</span>
+                        </a></li>
+                        <li><a href="#" data-view="text-to-speech" class="nav-link">
+                            <i class="fas fa-volume-up"></i>
+                            <span>Text to Speech</span>
+                        </a></li>
+                        <li><a href="#" data-view="ocr" class="nav-link">
+                            <i class="fas fa-file-invoice"></i>
+                            <span>OCR</span>
+                        </a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Library</div>
+                    <ul class="nav-menu">
+                        <li><a href="#" data-view="prompts" class="nav-link">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Prompt Library</span>
+                        </a></li>
+                        <li><a href="#" data-view="history" class="nav-link">
+                            <i class="fas fa-history"></i>
+                            <span>Chat History</span>
+                        </a></li>
+                        <li><a href="#" data-view="saved" class="nav-link">
+                            <i class="fas fa-bookmark"></i>
+                            <span>Saved Items</span>
+                        </a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="sidebar-btn" id="settings-btn">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="page-title">AI Chat</h1>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle" id="theme-toggle" title="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="profile-menu">
+                        <button class="profile-btn" id="profile-btn">
+                            <i class="fas fa-user-circle"></i>
+                        </button>
+                        <div class="profile-dropdown" id="profile-dropdown">
+                            <a href="#">Profile</a>
+                            <a href="#">Settings</a>
+                            <hr>
+                            <a href="#">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Views Container -->
+            <div class="views-container">
+                <!-- Chat View -->
+                <div id="chat-view" class="view active">
+                    <div class="chat-container">
+                        <div class="messages" id="messages">
+                            <div class="welcome-message">
+                                <div class="welcome-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <h2>Welcome to MiniGPT AI</h2>
+                                <p>Start a conversation with your personal AI assistant</p>
+                                <div class="quick-prompts">
+                                    <button class="prompt-btn" onclick="insertPrompt('Explain quantum computing')">
+                                        <i class="fas fa-lightning-bolt"></i>
+                                        Quantum Computing
+                                    </button>
+                                    <button class="prompt-btn" onclick="insertPrompt('How to learn web development')">
+                                        <i class="fas fa-code"></i>
+                                        Web Development
+                                    </button>
+                                    <button class="prompt-btn" onclick="insertPrompt('Write a short story')">
+                                        <i class="fas fa-pen"></i>
+                                        Story Generator
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Input -->
+                        <div class="chat-input-container">
+                            <form id="chat-form" class="chat-form">
+                                <div class="input-wrapper">
+                                    <textarea id="message-input" placeholder="Ask me anything..." rows="1"></textarea>
+                                    <button type="submit" class="send-btn" id="send-btn">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                                <div class="input-controls">
+                                    <button type="button" class="control-btn" title="Upload file">
+                                        <i class="fas fa-paperclip"></i>
+                                    </button>
+                                    <div class="input-settings">
+                                        <label>Temperature: <span id="temp-value">0.7</span></label>
+                                        <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Generation View -->
+                <div id="image-gen-view" class="view">
+                    <div class="tool-container">
+                        <h2>Image Generator</h2>
+                        <form id="image-gen-form" class="tool-form">
+                            <div class="form-group">
+                                <label>Prompt</label>
+                                <textarea placeholder="Describe the image you want to generate..." rows="3"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Negative Prompt</label>
+                                    <textarea placeholder="What to avoid in the image..." rows="2"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Style</label>
+                                    <select>
+                                        <option>Realistic</option>
+                                        <option>Anime</option>
+                                        <option>Pixel Art</option>
+                                        <option>Oil Painting</option>
+                                        <option>Watercolor</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Size</label>
+                                    <select>
+                                        <option>512x512</option>
+                                        <option>768x768</option>
+                                        <option>1024x1024</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Steps</label>
+                                    <input type="number" min="1" max="100" value="20">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-wand-magic-sparkles"></i> Generate Image
+                            </button>
+                        </form>
+                        <div id="image-output" class="image-output"></div>
+                    </div>
+                </div>
+
+                <!-- Image Analyzer View -->
+                <div id="image-analyzer-view" class="view">
+                    <div class="tool-container">
+                        <h2>Image Analyzer</h2>
+                        <div class="upload-area" id="upload-area">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drag and drop your image or click to browse</p>
+                            <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                        </div>
+                        <div id="analysis-output" class="analysis-output"></div>
+                    </div>
+                </div>
+
+                <!-- Notes Generator View -->
+                <div id="notes-view" class="view">
+                    <div class="tool-container">
+                        <h2>Notes Generator</h2>
+                        <form id="notes-form" class="tool-form">
+                            <div class="form-group">
+                                <label>Topic</label>
+                                <input type="text" placeholder="Enter a topic...">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Level</label>
+                                    <select>
+                                        <option>Beginner</option>
+                                        <option>Intermediate</option>
+                                        <option>Advanced</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Format</label>
+                                    <select>
+                                        <option>Structured</option>
+                                        <option>Outline</option>
+                                        <option>Detailed</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-file-alt"></i> Generate Notes
+                            </button>
+                        </form>
+                        <div id="notes-output" class="notes-output"></div>
+                    </div>
+                </div>
+
+                <!-- Story Generator View -->
+                <div id="story-view" class="view">
+                    <div class="tool-container">
+                        <h2>Story Generator</h2>
+                        <form id="story-form" class="tool-form">
+                            <div class="form-group">
+                                <label>Genre</label>
+                                <select>
+                                    <option>Fantasy</option>
+                                    <option>Science Fiction</option>
+                                    <option>Mystery</option>
+                                    <option>Romance</option>
+                                    <option>Horror</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Characters (comma-separated)</label>
+                                <input type="text" placeholder="e.g., Alice, Bob, Charlie">
+                            </div>
+                            <div class="form-group">
+                                <label>Theme</label>
+                                <input type="text" placeholder="e.g., Adventure in a magical forest">
+                            </div>
+                            <div class="form-group">
+                                <label>Length</label>
+                                <select>
+                                    <option>Short</option>
+                                    <option>Medium</option>
+                                    <option>Long</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-book"></i> Generate Story
+                            </button>
+                        </form>
+                        <div id="story-output" class="story-output"></div>
+                    </div>
+                </div>
+
+                <!-- Code Assistant View -->
+                <div id="code-view" class="view">
+                    <div class="tool-container">
+                        <h2>Code Assistant</h2>
+                        <form id="code-form" class="tool-form">
+                            <div class="form-group">
+                                <label>Programming Language</label>
+                                <select>
+                                    <option>Python</option>
+                                    <option>JavaScript</option>
+                                    <option>Java</option>
+                                    <option>C++</option>
+                                    <option>Go</option>
+                                    <option>Rust</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Your Question or Task</label>
+                                <textarea placeholder="Ask for code help, debugging, optimization, etc..." rows="4"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-code"></i> Get Code Help
+                            </button>
+                        </form>
+                        <div id="code-output" class="code-output"></div>
+                    </div>
+                </div>
+
+                <!-- Summarizer View -->
+                <div id="summarizer-view" class="view">
+                    <div class="tool-container">
+                        <h2>Text Summarizer</h2>
+                        <form id="summarizer-form" class="tool-form">
+                            <div class="form-group">
+                                <label>Paste your text</label>
+                                <textarea placeholder="Enter long text to summarize..." rows="5"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Summary Type</label>
+                                    <select>
+                                        <option>Summary</option>
+                                        <option>Bullet Points</option>
+                                        <option>Key Ideas</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Length</label>
+                                    <select>
+                                        <option>Short</option>
+                                        <option>Medium</option>
+                                        <option>Long</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-compress"></i> Summarize
+                            </button>
+                        </form>
+                        <div id="summarizer-output" class="output"></div>
+                    </div>
+                </div>
+
+                <!-- Translator View -->
+                <div id="translator-view" class="view">
+                    <div class="tool-container">
+                        <h2>Translator</h2>
+                        <form id="translator-form" class="tool-form">
+                            <div class="form-group">
+                                <label>Text to Translate</label>
+                                <textarea placeholder="Enter text to translate..." rows="4"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>From</label>
+                                    <select>
+                                        <option value="auto">Auto-detect</option>
+                                        <option>English</option>
+                                        <option>Spanish</option>
+                                        <option>French</option>
+                                        <option>German</option>
+                                        <option>Japanese</option>
+                                        <option>Chinese</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>To</label>
+                                    <select>
+                                        <option>Spanish</option>
+                                        <option>English</option>
+                                        <option>French</option>
+                                        <option>German</option>
+                                        <option>Japanese</option>
+                                        <option>Chinese</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-language"></i> Translate
+                            </button>
+                        </form>
+                        <div id="translator-output" class="output"></div>
+                    </div>
+                </div>
+
+                <!-- Grammar Checker View -->
+                <div id="grammar-view" class="view">
+                    <div class="tool-container">
+                        <h2>Grammar Checker</h2>
+                        <form id="grammar-form" class="tool-form">
+                            <div class="form-group">
+                                <label>Enter your text</label>
+                                <textarea placeholder="Paste text to check grammar..." rows="5"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Writing Style</label>
+                                <select>
+                                    <option>Professional</option>
+                                    <option>Casual</option>
+                                    <option>Academic</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-spell-check"></i> Check Grammar
+                            </button>
+                        </form>
+                        <div id="grammar-output" class="output"></div>
+                    </div>
+                </div>
+
+                <!-- Speech to Text View -->
+                <div id="speech-to-text-view" class="view">
+                    <div class="tool-container">
+                        <h2>Speech to Text</h2>
+                        <div class="upload-area" id="audio-upload-area">
+                            <i class="fas fa-microphone"></i>
+                            <p>Upload an audio file or drag and drop</p>
+                            <input type="file" id="audio-upload" accept="audio/*" style="display: none;">
+                        </div>
+                        <div id="speech-output" class="output"></div>
+                    </div>
+                </div>
+
+                <!-- Text to Speech View -->
+                <div id="text-to-speech-view" class="view">
+                    <div class="tool-container">
+                        <h2>Text to Speech</h2>
+                        <form id="tts-form" class="tool-form">
+                            <div class="form-group">
+                                <label>Enter text</label>
+                                <textarea placeholder="Enter text to convert to speech..." rows="4"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Voice</label>
+                                    <select>
+                                        <option>Female</option>
+                                        <option>Male</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Speed</label>
+                                    <input type="range" min="0.5" max="2" step="0.1" value="1">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-volume-up"></i> Generate Speech
+                            </button>
+                        </form>
+                        <div id="tts-output" class="output"></div>
+                    </div>
+                </div>
+
+                <!-- OCR View -->
+                <div id="ocr-view" class="view">
+                    <div class="tool-container">
+                        <h2>OCR - Extract Text from Documents</h2>
+                        <div class="upload-area" id="ocr-upload-area">
+                            <i class="fas fa-file-invoice"></i>
+                            <p>Upload an image or document to extract text</p>
+                            <input type="file" id="ocr-upload" accept="image/*" style="display: none;">
+                        </div>
+                        <div id="ocr-output" class="output"></div>
+                    </div>
+                </div>
+
+                <!-- Prompt Library View -->
+                <div id="prompts-view" class="view">
+                    <div class="tool-container">
+                        <h2>Prompt Library</h2>
+                        <div class="prompt-library">
+                            <div class="prompt-category">
+                                <h3><i class="fas fa-code"></i> Programming</h3>
+                                <div class="prompts-grid">
+                                    <button class="prompt-card" onclick="insertPrompt('Explain decorators in Python')">
+                                        <strong>Python Decorators</strong>
+                                        <p>Learn about decorators</p>
+                                    </button>
+                                    <button class="prompt-card" onclick="insertPrompt('How to optimize JavaScript code')">
+                                        <strong>JavaScript Performance</strong>
+                                        <p>Optimization tips</p>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="prompt-category">
+                                <h3><i class="fas fa-briefcase"></i> Business</h3>
+                                <div class="prompts-grid">
+                                    <button class="prompt-card" onclick="insertPrompt('Write a professional email')">
+                                        <strong>Professional Email</strong>
+                                        <p>Email template</p>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="prompt-category">
+                                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                                <div class="prompts-grid">
+                                    <button class="prompt-card" onclick="insertPrompt('Explain machine learning concepts')">
+                                        <strong>Machine Learning</strong>
+                                        <p>Learn ML basics</p>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat History View -->
+                <div id="history-view" class="view">
+                    <div class="tool-container">
+                        <h2>Chat History</h2>
+                        <div id="chat-history-list" class="history-list"></div>
+                    </div>
+                </div>
+
+                <!-- Settings View -->
+                <div id="settings-view" class="view">
+                    <div class="tool-container">
+                        <h2>Settings</h2>
+                        <div class="settings-form">
+                            <div class="settings-group">
+                                <h3>Appearance</h3>
+                                <div class="setting-item">
+                                    <label>Theme</label>
+                                    <select id="theme-select">
+                                        <option>Light</option>
+                                        <option>Dark</option>
+                                        <option>Auto</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label>Font Size</label>
+                                    <select>
+                                        <option>Small</option>
+                                        <option>Normal</option>
+                                        <option>Large</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3>AI Configuration</h3>
+                                <div class="setting-item">
+                                    <label>Temperature</label>
+                                    <input type="range" min="0" max="2" step="0.1" value="0.7">
+                                    <span id="temp-display">0.7</span>
+                                </div>
+                                <div class="setting-item">
+                                    <label>Max Tokens</label>
+                                    <input type="number" value="2048" min="100" max="4096">
+                                </div>
+                                <div class="setting-item">
+                                    <label>
+                                        <input type="checkbox" checked> Enable Streaming
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3>Preferences</h3>
+                                <div class="setting-item">
+                                    <label>
+                                        <input type="checkbox" checked> Animations
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label>
+                                        <input type="checkbox"> Sound Effects
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary" style="margin-top: 20px;">
+                                <i class="fas fa-save"></i> Save Settings
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Context Menu -->
+    <div id="context-menu" class="context-menu"></div>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/11.1.1/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="/static/js/modules/api.js"></script>
+    <script src="/static/js/modules/ui.js"></script>
+    <script src="/static/js/modules/theme.js"></script>
+    <script src="/static/js/modules/chat.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
